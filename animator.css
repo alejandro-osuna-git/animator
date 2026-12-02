@@ -3,15 +3,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 100%; height: 100%; overflow: hidden; }
 
-/* ── Layout: two columns ─────────────────────────────────────────────────── */
-
 .app {
   display: flex;
   width: 100vw;
   height: 100vh;
-  background: #1a1a2e;
-  color: #d4c5a0;
-  font-family: system-ui, sans-serif;
+  background: #07080d;
+  color: #e7e9f2;
+  font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
 }
 
@@ -22,8 +20,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   max-width: 720px;
   flex-shrink: 0;
   display: flex;
-  border-right: 1px solid #3a3a5e;
-  background: #0f0f1e;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0c0e16;
 }
 
 /* The code column stays in the DOM when collapsed, so CodeMirror keeps its
@@ -36,16 +34,16 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #2a2a4a;
-  color: #d4c5a0;
-  border: 1px solid #4a4a8a;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e7e9f2;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
   padding: 5px 8px;
 }
-.icon-btn:hover { background: #3a3a5e; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* ── Code panel (left column) ───────────────────────────────────────────── */
 
@@ -61,15 +59,17 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
-  background: #1a1a3e;
-  border-bottom: 1px solid #3a3a5e;
+  padding: 12px 16px;
+  background: #10131c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .code-title {
-  color: #e8d8b0;
-  font-family: 'Georgia', serif;
-  font-size: 16px;
-  letter-spacing: 1px;
+  color: #f4f6fb;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Wrapper holding the editor. */
@@ -85,30 +85,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   min-height: 0;
   display: flex;
   overflow: hidden;
-  background: #0d0d1a;
+  background: #090b12;
 }
 .code-editor .cm-editor { width: 100%; height: 100%; }
 
 /* Collapsible reference of the built-ins available to draw functions. */
 .reference {
   margin: 8px 14px 0;
-  border: 1px solid #3a3a5e;
-  border-radius: 4px;
-  background: #0d0d1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #090b12;
   overflow: hidden;
 }
 .reference-summary {
   padding: 6px 12px;
   cursor: pointer;
-  color: #b8a888;
+  color: #9aa3b8;
   font-family: monospace;
   font-size: 12px;
   user-select: none;
 }
-.reference-summary:hover { color: #e8d8b0; }
+.reference-summary:hover { color: #f4f6fb; }
 .reference-body {
   padding: 4px 12px 10px;
-  border-top: 1px solid #3a3a5e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .reference-group { margin-top: 8px; }
 .reference-group-title {
@@ -143,7 +143,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #0a0a14;
+  background: #090b12;
 }
 
 .canvas-stage {
@@ -161,11 +161,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
   align-items: center;
-  padding: 10px 16px 12px;
-  background: #0f0f1e;
-  border-top: 1px solid #3a3a5e;
+  gap: 10px 16px;
+  padding: 12px 16px 14px;
+  background: rgba(16, 19, 28, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
 }
 
 .control {
@@ -178,14 +179,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 
 .control-label {
   min-width: 5.5em;
-  color: #b8a888;
+  color: #9aa3b8;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 12px;
 }
 
 .control input[type="range"] {
   flex: 1;
-  accent-color: #8a8aca;
+  accent-color: #818cf8;
 }
 
 .song-row {
@@ -198,21 +199,22 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 
 .song-btn {
   flex-shrink: 0;
-  background: #2a2a4a;
-  color: #e8d8b0;
-  border: 1px solid #4a4a8a;
-  border-radius: 4px;
+  background: #f4f6fb;
+  color: #111318;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
   padding: 5px 12px;
 }
 
-.song-btn:hover { background: #3a3a5e; }
+.song-btn:hover { background: #ffffff; }
 
 .song-readout {
   min-width: 0;
-  color: #d6e4ff;
+  color: #c9d0e0;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 12px;
 }
@@ -229,7 +231,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   right: 0;
   bottom: 0;
   width: 100%;
-  height: 112px;
+  height: 196px;
   z-index: 4;
   pointer-events: none;
 }
@@ -237,10 +239,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .drawing-select {
   flex: 1;
   min-width: 0;
-  background: #1a1a3e;
-  color: #e8d8b0;
-  border: 1px solid #4a4a8a;
-  border-radius: 4px;
+  background: #161a27;
+  color: #f4f6fb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
   padding: 4px 8px;
   font: inherit;
 }
@@ -250,7 +252,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: 16px;
+  bottom: 208px;
   z-index: 5;
   max-height: 40%;
   margin: 0;
